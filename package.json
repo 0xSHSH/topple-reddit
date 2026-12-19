@@ -1,0 +1,35 @@
+{
+  "name": "topple",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build:client": "vite build",
+    "build:server": "vite build --config vite.server.config.ts",
+    "build": "npm run build:client && npm run build:server",
+    "deploy": "npm run build && npx --yes devvit@0.15.8 upload",
+    "launch": "npm run build && npx --yes devvit@0.15.8 publish",
+    "login": "npx --yes devvit@0.15.8 login",
+    "check": "tsc --noEmit",
+    "watch": "concurrently \"vite build --watch\" \"vite build --config vite.server.config.ts --watch\"",
+    "test": "tsx --test tests/*.test.ts",
+    "playtest": "npx --yes devvit@0.15.8 playtest"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.8",
+    "express": "^5.1.0",
+    "matter-js": "^0.20.0",
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/matter-js": "^0.19.7",
+    "@types/node": "^22.0.0",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.4.5",
+    "vite": "^7.3.0"
+  }
+}

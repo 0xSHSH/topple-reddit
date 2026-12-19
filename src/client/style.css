@@ -1,0 +1,59 @@
+/* TOPPLE — warm workshop theme. Mobile-first, fills the Devvit viewport. */
+:root {
+  --cream: #f7f0e1;
+  --wood: #c9893e;
+  --gold: #ffcb47;
+  --rotten: #8a6d5a;
+  --danger: #e2553b;
+  --ink: #2b2521;
+  --dusk: #5b6c8f;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  overflow: hidden; background: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink); touch-action: none;
+}
+#game-root { position: fixed; inset: 0; }
+canvas { display: block; }
+
+.hidden { display: none !important; }
+
+/* Compose overlay */
+#compose {
+  position: fixed; inset: 0; display: flex; align-items: flex-end;
+  justify-content: center; background: rgba(43, 37, 33, 0.45);
+  z-index: 10; padding: 16px;
+}
+.compose-card {
+  width: 100%; max-width: 480px; background: var(--cream);
+  border: 3px solid var(--ink); border-radius: 18px 18px 0 0;
+  padding: 16px; box-shadow: 0 -8px 24px rgba(0,0,0,0.25);
+}
+.compose-theme { font-size: 13px; opacity: 0.7; margin-bottom: 8px; }
+#compose-input {
+  width: 100%; font-size: 18px; padding: 14px; border: 2px solid var(--wood);
+  border-radius: 12px; background: #fff; color: var(--ink);
+}
+.compose-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 12px; gap: 12px;
+}
+#compose-count { font-size: 13px; opacity: 0.6; }
+#compose-next {
+  background: var(--wood); color: #fff; border: none; font-weight: 700;
+  font-size: 16px; padding: 12px 18px; border-radius: 12px; cursor: pointer;
+}
+#compose-next:active { transform: translateY(1px); }
+.compose-error { color: var(--danger); font-size: 13px; margin-top: 8px; min-height: 16px; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --cream: #1d1a17; --ink: #f3ead9; }
+  #compose-input { background: #2a2622; color: var(--ink); }
+}
+#notice {font-size:14px; line-height:1.4}
+#cancel {background:transparent;border:0;color:inherit;font-weight:600;padding:12px}
+#compose-next {background:#bd4428}
+button {cursor:pointer}

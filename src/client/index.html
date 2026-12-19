@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>TOPPLE</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="game-root"></div>
+
+    <!-- HTML overlay for the text input (uses the native mobile keyboard). -->
+    <div id="compose" class="hidden">
+      <div class="compose-card">
+        <div class="compose-theme" id="compose-theme">Today's theme</div>
+        <input id="compose-input" maxlength="80" aria-label="Block text" placeholder="Your hot take…" autocomplete="off" />
+        <p id="notice">Releasing your block publishes this text as a Reddit comment under your username.</p>
+        <div class="compose-row">
+          <span id="compose-count">0/80</span>
+          <button id="cancel">Cancel</button>
+          <button id="compose-next">Aim & drop →</button>
+        </div>
+        <div id="compose-error" class="compose-error"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

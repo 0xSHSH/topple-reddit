@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "topple",
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "scope": "user"
+    },
+    "redis": true
+  },
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "TOPPLE: Create today's tower",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/create-post"
+      },
+      {
+        "label": "TOPPLE: Remove this block",
+        "location": "comment",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/remove-block"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-reset": {
+        "cron": "0 0 * * *",
+        "endpoint": "/internal/scheduler/daily-reset"
+      },
+      "sync-votes": {
+        "cron": "*/10 * * * *",
+        "endpoint": "/internal/scheduler/sync-votes"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/install"
+  },
+  "scripts": {
+    "build": "npm run build",
+    "dev": "npm run watch"
+  }
+}
