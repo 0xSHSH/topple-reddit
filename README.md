@@ -93,3 +93,10 @@ npm run build
 **Release checks still needed:** authenticated Devvit playtest, live cron execution, moderation across installations, and performance with simultaneous players. Reddit comment submission and Redis persistence are separate operations. After a network failure, check the thread and reload before retrying.
 
 [Original hackathon drafts](docs/original/) preserve the initial submission material. Use the instructions above for this version. [MIT license](LICENSE).
+
+
+---
+
+If you found this repository useful, you can support [Shanmukh Sharma’s open-source work](https://buymeacoffee.com/shanmukhsharma).
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/shanmukhsharma)
